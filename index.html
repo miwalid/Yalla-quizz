@@ -279,6 +279,149 @@ html[dir=rtl] .opt .bar{transform-origin:right}
 .bank-status:empty{display:none}
 .bank-status[data-error]{color:#ffbdd3}
 @media(max-width:570px){.bank-dialog{padding:10px}.bank-columns{grid-template-columns:1fr}.bank-list{max-height:155px}.bank-categories{grid-template-columns:repeat(auto-fit,minmax(min(100%,103px),1fr))}}
+/* Studio lumineux — présentation */
+:root{
+ --bg:#fffaf6;--bg2:#fff0e8;--ink:#091c47;--ink-soft:#58637a;--ink-dark:#091c47;
+ --panel:#ffffff;--panel2:#f5f1ee;--line:#d8d8df;--yellow:#ff675f;--orange:#e6a54b;
+ --pink:#ff675f;--green:#36b995;--blue:#2762ed;--violet:#8e7ab8;--teal:#249eaa;
+ --pink2:#e18096;--red:#e2515c;--blue2:#4d77cd;--shadow:#12213d14;color-scheme:light;
+ --f-d:'Cairo','Fredoka',system-ui,sans-serif;--f-b:'Cairo','Fredoka',system-ui,sans-serif
+}
+body{background:#fffaf6;background-image:radial-gradient(ellipse at 0 0,#ffebe2 0,transparent 40%),radial-gradient(ellipse at 100% 100%,#fff0e3 0,transparent 40%)}
+#app{isolation:isolate;position:relative;padding-inline:clamp(14px,3.3vw,52px);padding-bottom:18px}
+#app:before,#app:after{content:'';position:fixed;width:200px;height:100px;bottom:-80px;z-index:-1;pointer-events:none;transform:rotate(22deg)}
+#app:before{left:-60px;background:#2460e5}#app:after{right:-60px;background:#ff766c;transform:rotate(-22deg)}
+.top{max-width:1440px;width:100%;margin-inline:auto;padding-block:20px;gap:18px}
+.studio-logo{direction:ltr;display:inline-flex;gap:4px;align-items:center;font-family:'Fredoka','Cairo',sans-serif;font-size:clamp(26px,3.5vw,44px);font-weight:600;white-space:nowrap;line-height:1.2}
+.studio-logo b{background:linear-gradient(135deg,#ff8b7d,#ff5e59);color:white;border-radius:13px 19px 16px 3px;padding:1px 8px 4px;position:relative;box-shadow:0 3px 0 #ffb9aa55}
+.studio-logo b:after{content:'′';color:#ff756a;position:absolute;right:-9px;top:-19px;font-size:29px;transform:rotate(20deg)}
+.brand{gap:0}.top-r{gap:6px}.icon-btn{border-width:1px;background:#fff9;box-shadow:0 2px 3px #14233e0b;font-size:.86rem;padding:5px 11px}
+.btn{color:#fff;background:linear-gradient(135deg,#ff8575,#ff5b54);border:1px solid #ffaea3;border-radius:17px;box-shadow:0 3px 5px #14233e1c;font-family:var(--f-b);transition:transform .12s,box-shadow .12s}
+.btn.pink{background:linear-gradient(135deg,#ff8575,#ff5b54)}
+.btn.blue{background:linear-gradient(135deg,#3975ff,#1745bd);border-color:#6c93ed;color:white}
+.btn.green{background:linear-gradient(135deg,#36b995,#23836e);border-color:#68bfac;color:white}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 2px #14233e18}
+.btn.ghost{background:#ffffffb0;border:1px solid #b9bdc9;color:var(--ink);box-shadow:0 2px 3px #14233e0d}
+:focus-visible{outline:3px solid #2762ed;outline-offset:3px}
+.card{border-width:1px;border-radius:22px;box-shadow:0 4px 12px #14233e08}
+.wrap{max-width:1180px}.home{padding-top:30px}.hero>.mascot{display:none}.logo{text-shadow:none;color:var(--ink);font-family:'Fredoka','Cairo',sans-serif}.logo b{background:#ff675f;color:white;border-radius:18px;padding:0 10px}
+.home .hero{gap:12px;padding-bottom:12px}.home-actions .btn{font-family:var(--f-b)}
+.chip,.category-tile{background:#f7f2ed;border:1px solid #e9e2db;color:var(--ink);box-shadow:0 3px 5px #14233e09}
+.category-tile.on,.chip.on{background:linear-gradient(140deg,#3877ff,#153db4);color:white;border-color:#3065d5}
+.seg button{background:#fff;border-width:1px}.seg button.on{color:white}
+.field input,.field select,.answer-in input{background:#fff;border-width:1px}
+.vlist li,.lyr-box{background:#f3f0eb}.join-link{color:#1d53cf}.code{color:var(--ink);background:#fff;border:1px solid #c4c8d3;box-shadow:0 3px 5px #14233e1c;border-radius:19px}
+.pchip{background:#fff;border-width:1px}.pill{background:#f1ede9;color:var(--ink)}.pill.cat{background:#f0eae4;color:var(--ink)}
+.studio-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;max-width:1440px;width:100%;margin:0 auto 20px;direction:ltr}
+.studio-category{background:linear-gradient(#fffcfa,#f3ede6);border:1px solid #eee8e1;border-radius:20px;padding:10px 8px;color:var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.studio-category i{font-style:normal;font-size:25px;line-height:1.3}.studio-category.is-active{background:linear-gradient(140deg,#3275ff,#173eb9);color:white;border-color:#2860d9;box-shadow:0 5px 12px #1d55db26}
+.studio-stage{max-width:1440px;width:100%;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;direction:ltr;align-items:start}
+.studio-stage>.hostq{min-width:0;max-width:none;direction:inherit;grid-column:1;grid-row:1}
+.studio-stage>.hostq[dir=rtl]{direction:rtl}
+.studio-ranking{grid-column:2;grid-row:1;align-self:start;margin-top:100px;border:1px solid #dbd8d5;border-radius:22px;overflow:hidden;background:linear-gradient(140deg,#fff,#f8f3ed)}
+.studio-ranking h3{padding:13px 10px;border-bottom:1px solid #dedbd8;font-size:1.2rem;text-align:center}
+.studio-ranking ol{list-style:none;padding:0 14px;margin:0}
+.studio-ranking li{display:flex;align-items:center;gap:9px;min-height:61px;border-bottom:1px solid #dedbd8;padding:7px 0}
+.studio-ranking li:last-child{border:0}.studio-ranking .studio-rank{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#c7cbd6,#89909f);color:white;flex:none;font-weight:700}
+.studio-ranking li:first-child .studio-rank{background:linear-gradient(#ff9486,#ff665d)}
+.studio-ranking .studio-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.studio-ranking .studio-score{font-weight:700;background:#e3effc;padding:3px 11px;border-radius:12px;min-width:40px;text-align:center}
+.studio-ranking .note{padding:14px}
+.hostq{gap:20px;padding-top:3px}.studio-stage .hq-top{grid-template-columns:auto 1fr auto;display:grid;gap:14px;min-height:54px;margin-bottom:15px;direction:ltr}
+.studio-room{border:1px solid #c7c7ce;border-radius:24px;background:#fff;box-shadow:0 3px 3px #14233e15;display:flex;align-items:center;gap:8px;padding:10px 17px;font-weight:700}
+.studio-room b{font-family:'Fredoka',sans-serif;font-size:1.4rem;letter-spacing:.06em}
+.studio-progress{display:flex;align-items:center;justify-content:center;gap:15px;background:linear-gradient(90deg,#f4eee7,#fffaf6);border-radius:24px;padding:9px 12px;min-width:0;flex-wrap:wrap}
+.studio-progress strong{white-space:nowrap}.studio-dots{display:flex;gap:7px;flex-wrap:wrap;direction:ltr;justify-content:center}
+.studio-dots i{display:block;width:14px;height:14px;border-radius:50%;background:#dfdcd9;box-shadow:inset 0 1px 2px #091c4714}
+.studio-dots i.done{background:linear-gradient(#4488ff,#1850d9)}
+.timer-num{border-radius:23px;background:linear-gradient(130deg,#ff9280,#ff625b);color:#fff;width:auto;height:auto;min-height:53px;padding:8px 18px;box-shadow:0 3px 5px #ff665d20;display:flex;gap:8px;font-size:1.5rem;margin:0}
+.timer-num:before{content:'◴';font-size:1.8rem}.timer{height:5px;background:#e4e3e1}.timer i{background:linear-gradient(90deg,#2a68ed,#ff8375)}.studio-stage .hostq>.timer{margin-top:-27px;opacity:.45}
+.prompt{position:relative;color:white;background:linear-gradient(135deg,#1743b5,#1844c5 45%,#123587);border-radius:24px;min-height:160px;padding:28px 36px;margin-block:10px 1px;box-shadow:inset 0 1px 0 #5680e2;font-size:clamp(1.7rem,3.4vw,3.2rem)}
+.prompt:before{content:'›';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:45px;color:#ff9d8d;font-family:sans-serif}
+.prompt:after{content:'‹';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:45px;color:#ff9d8d;font-family:sans-serif}
+.studio-question-icon{position:absolute;inset-inline:0;top:-22px;margin-inline:auto;width:74px;height:41px;display:grid;place-items:center;background:#fffaf6;border:1px solid #aaaeb9;border-radius:19px;color:#10264d;font-size:23px;box-shadow:0 2px 4px #14233e14}
+.opts{gap:15px}.opt{background:linear-gradient(#fff,#fffdfa);border:1px solid #c7c7ce;border-radius:20px;color:var(--ink);box-shadow:0 3px 4px #12213d26;min-height:75px;padding:13px 18px;font-family:var(--f-b)}
+.opt b{color:#fff;background:linear-gradient(145deg,#397dff,#1747c6);width:40px;height:40px;border-radius:11px;font-size:1.3rem;box-shadow:inset 0 1px 0 #b0cbff}
+.opt:first-child b{background:linear-gradient(145deg,#ff9a83,#ff665f)}
+.opt.chosen{background:#fff0ea;outline:2px solid #ff9d8d;outline-offset:0}
+.opt.win{outline:3px solid #35a989;background:#eaf9f1;animation:none}.opt.dim{opacity:.5}
+.opt .cnt{background:#e2edfa;color:var(--ink)}
+.hq-foot{justify-content:center;margin-top:5px;gap:14px}
+.hq-foot .btn{font-size:1.1rem;padding:11px 24px;min-height:50px}
+.hq-foot .meter{flex:0 1 90px;height:5px;background:#e4e3e1}
+.studio-rank-button{display:inline-flex;gap:7px;align-items:center;border:1px solid #a6adbc;background:#fff;border-radius:17px;padding:11px 23px;font-weight:700;color:var(--ink)}
+.big-answer{color:#123e2b;box-shadow:0 3px 5px #14233e13}
+.lb li{border-width:1px;background:white}.lb li.me{background:#fff0eb;border-color:#ff9584}.lb li .dl{color:#168664}
+.podium .sc,.podium .nm{color:var(--ink)}
+.podium .blk{color:#fff}.restlist div{border:1px solid #e3dcd6;background:#fff}
+.phone{background:#fffaf6;background-image:none;border-color:#263246;box-shadow:0 10px 30px #12213d33}
+.pv{gap:14px}.pv>.top{padding:3px 0;margin:0}.pv .studio-phone-brand{justify-content:center;display:flex;padding:5px 0 12px}
+.pv .studio-phone-brand .studio-logo{font-size:31px}
+.pv h2{background:linear-gradient(130deg,#2455ce,#16388e);color:white;border-radius:21px;padding:24px 20px;font-size:1.35rem!important;line-height:1.6}
+.pv .center h2{width:100%}.pv .opt{min-height:51px;font-size:1.1rem;padding:7px 11px;border-radius:15px;box-shadow:0 2px 3px #12213d23}
+.pv .opt b{width:32px;height:32px;font-size:1.2rem;border-radius:9px}
+.pv .opts{gap:9px}.pv .opt:active{transform:translateY(1px);box-shadow:none}
+.pv .timer{height:4px}.pv .pill{background:#fff;border:1px solid #d3d1d0}
+.tok{margin-top:12px;gap:12px}.tok small{font-size:1rem;color:var(--ink);display:flex;gap:10px;align-items:center;justify-content:center}
+.tok small:before,.tok small:after{content:'';width:40px;height:1px;background:#a9aeb9}
+.tokgrid{grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}
+.tokgrid button{background:linear-gradient(#fff,#f6f0e8);border:1px solid #b5bac5;box-shadow:0 2px 3px #14233e16;color:var(--ink);font-size:.95rem;min-width:0}
+.tokgrid button.sel{background:linear-gradient(135deg,#ff9d83,#ff665f);color:#fff;border-color:#ff8d7e;transform:none;outline:2px solid #ffc1b2;outline-offset:2px}
+.tokgrid button:disabled{opacity:.32}.pv .pts{color:#1b56d3}
+.pv .answer-in input{background:#fff;border-color:#c0c6d1}
+.dots i{background:#d4d9e0}.dots i.f{background:#2a69ee}
+.sentbar{background:#e0f5eb;color:#11593c;border:1px solid #9cd2ba}
+.err{color:#b33e35}.lyr-box{color:var(--ink)}
+.mini-manager,.bank-dialog{background:#fffaf6;color:var(--ink);border-color:#d5d1cb}
+.mini-list li{background:#f5f0e9}.bank-panel,.bank-phone-media{background:#fff;border-color:#d8d3ce}
+.bank-form textarea,.bank-form input:not([type=radio]),.bank-form select,.mini-manager input,.mini-manager select,.mini-manager textarea{background:#fff;color:var(--ink);border:1px solid #bfc5d0}
+.bank-category[aria-pressed=true],.bank-item[aria-pressed=true]{background:#eaf0ff;border-color:#3165d7;color:#153b8e}
+.bank-status{color:#147453}.bank-status[data-error]{color:#b33e35}
+.bank-dialog .btn{color:white}.bank-dialog .btn.ghost{color:var(--ink)}
+@media(min-width:1500px){.studio-category{min-height:86px}.prompt{min-height:185px}.opt{min-height:84px}}
+@media(max-width:1100px){.studio-stage{grid-template-columns:minmax(0,1fr) 205px;gap:15px}.studio-dots{gap:5px}.studio-dots i{width:10px;height:10px}.studio-progress{gap:7px}.studio-room{padding:8px 12px}.timer-num{padding:8px 12px}}
+@media(max-width:760px){
+ #app{padding-inline:14px}.top{padding-block:15px;gap:8px}.studio-categories{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin-bottom:14px}.studio-category{font-size:.83rem;padding:7px 5px;border-radius:14px}.studio-category i{font-size:22px}
+ .studio-stage{grid-template-columns:1fr;gap:12px}.studio-ranking{grid-column:1;grid-row:2;margin-top:0}.studio-ranking ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px}.studio-ranking h3{padding:8px;font-size:1.05rem}
+ .studio-stage .hq-top{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.studio-progress{grid-column:2;grid-row:1;padding:8px}.studio-room{grid-column:1;grid-row:1;justify-content:center}.studio-dots{display:none}.timer-num{grid-column:1 / -1;grid-row:2;justify-self:center;font-size:1.2rem;min-height:42px}
+ .prompt{min-height:115px;padding:26px 25px;font-size:1.7rem;border-radius:21px}.studio-stage .hostq>.timer{margin-top:-20px}
+ .opts{grid-template-columns:1fr}.opt{min-height:62px}.hq-foot{gap:10px}.hq-foot .btn,.studio-rank-button{font-size:.9rem;padding:9px 12px}.hq-foot .meter{flex:0 1 40px}
+ .pv{max-width:480px}.pv .tokgrid{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@media(max-width:380px){.pv .tokgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.studio-logo{font-size:27px}.icon-btn{font-size:.8rem}.studio-category{font-size:.76rem}}
+
+.studio-category i svg{width:29px;height:29px;display:block}
+.studio-question-icon svg{width:32px;height:27px}
+.studio-host-header{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:25px;max-width:1440px;width:100%;margin:16px auto 18px;direction:ltr}
+.studio-host-header>.top{display:contents}
+.studio-host-header .brand{min-width:0;grid-column:1;grid-row:1;align-self:center}
+.studio-host-header .top-r{grid-column:1 / -1;grid-row:2;justify-content:end;margin-top:10px}
+.studio-host-header .studio-categories{min-width:0;grid-column:2;grid-row:1;margin:0}
+.studio-host-header .studio-category{padding:9px 5px;font-size:.83rem;border-radius:17px}
+.studio-phone-room{display:flex;justify-content:center;gap:20px;align-items:center;background:#fff;border:1px solid #d2d2d7;border-radius:20px;padding:6px 10px;font-weight:700;font-size:.88rem}
+.studio-phone-room>bdi{border-inline-start:1px solid #d2d2d7;padding-inline-start:14px}
+@media(max-width:1000px){.studio-host-header{grid-template-columns:minmax(0,1fr);gap:12px}.studio-host-header .brand{grid-column:1;justify-self:center}.studio-host-header .studio-categories{grid-column:1;grid-row:2;grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.studio-host-header .top-r{grid-row:3;margin:0;justify-content:center}.studio-logo{font-size:31px}}
+
+.opt>span:not(.cnt){flex:1;text-align:center}
+.studio-stage .hq-top{width:100%}
+.pv .studio-player-prompt{position:relative;margin-top:20px;padding-top:26px}
+.pv .studio-player-prompt .studio-question-icon{top:-17px;width:58px;height:34px;border-radius:15px}
+.pv .studio-player-prompt .studio-question-icon svg{width:27px;height:24px}
+
+@media(max-width:760px){.studio-stage .hq-top{width:100%}}
+
+.studio-session{max-width:1440px;width:100%;margin:0 auto 18px}
+.studio-session .hq-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;direction:ltr}
+.studio-session .timer-num{justify-content:center}
+.studio-stage.with-session .studio-ranking{margin-top:39px}
+.studio-stage.with-session .hostq>.timer{margin-top:0}
+@media(max-width:760px){
+ .studio-session .hq-top{grid-template-columns:1fr 1fr;gap:8px}
+ .studio-session .studio-progress{grid-column:2;grid-row:1}
+ .studio-session .studio-room{grid-column:1;grid-row:1}
+ .studio-session .timer-num{grid-column:1 / -1;grid-row:2}
+ .studio-stage.with-session .studio-ranking{margin-top:0}
+}
 </style>
 
 <div id="app"></div>
@@ -3509,8 +3652,81 @@ addEventListener('beforeunload',saveGame);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveGame();});
 
 /* ========================= Barre du haut ========================= */
+function studioLogo(){
+  return '<span class="studio-logo" dir="ltr">Yalla<b>Quiz</b></span>';
+}
+/* Lucide icon license
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+const STUDIO_ICONS={"culture": "<!-- @license lucide-static v1.85.0 - ISC -->\n<svg aria-hidden=\"true\"   class=\"lucide lucide-book-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  \n  \n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 5v16\" />\n  <path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\" />\n</svg>", "tunisie": "<!-- @license lucide-static v1.85.0 - ISC -->\n<svg aria-hidden=\"true\"   class=\"lucide lucide-globe\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  \n  \n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />\n  <path d=\"M2 12h20\" />\n</svg>", "cine": "<!-- @license lucide-static v1.85.0 - ISC -->\n<svg aria-hidden=\"true\"   class=\"lucide lucide-clapperboard\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  \n  \n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m12.296 3.464 3.02 3.956\" />\n  <path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\" />\n  <path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n  <path d=\"m6.18 5.276 3.1 3.899\" />\n</svg>", "famille": "<!-- @license lucide-static v1.85.0 - ISC -->\n<svg aria-hidden=\"true\"   class=\"lucide lucide-users\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  \n  \n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" />\n  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n</svg>", "enigmes": "<!-- @license lucide-static v1.85.0 - ISC -->\n<svg aria-hidden=\"true\"   class=\"lucide lucide-puzzle\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  \n  \n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />\n</svg>", "memoire": "<!-- @license lucide-static v1.85.0 - ISC -->\n<svg aria-hidden=\"true\"   class=\"lucide lucide-brain\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  \n  \n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 18V5\" />\n  <path d=\"M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4\" />\n  <path d=\"M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294\" />\n  <path d=\"M17.996 5.125a4 4 0 012.526 5.77\" />\n  <path d=\"M18 18a4 4 0 002-7.465\" />\n  <path d=\"M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517\" />\n  <path d=\"M6 18a4 4 0 01-2-7.465\" />\n  <path d=\"M6.004 5.125a4 4 0 00-2.526 5.77\" />\n</svg>", "melodie": "<!-- @license lucide-static v1.85.0 - ISC -->\n<svg aria-hidden=\"true\"   class=\"lucide lucide-music\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  \n  \n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\" />\n  <circle cx=\"18\" cy=\"16\" r=\"3\" />\n  <circle cx=\"6\" cy=\"19\" r=\"3\" />\n</svg>", "karaoke": "<!-- @license lucide-static v1.85.0 - ISC -->\n<svg aria-hidden=\"true\"   class=\"lucide lucide-mic-vocal\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  \n  \n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12\" />\n  <path d=\"M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5\" />\n  <circle cx=\"16\" cy=\"7\" r=\"5\" />\n</svg>", "playback": "<!-- @license lucide-static v1.85.0 - ISC -->\n<svg aria-hidden=\"true\"   class=\"lucide lucide-play\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  \n  \n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />\n</svg>", "video": "<!-- @license lucide-static v1.85.0 - ISC -->\n<svg aria-hidden=\"true\"   class=\"lucide lucide-monitor-play\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  \n  \n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z\" />\n  <path d=\"M12 17v4\" />\n  <path d=\"M8 21h8\" />\n  <rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" />\n</svg>"};
+function studioCategoryIcon(id){return STUDIO_ICONS[id]||STUDIO_ICONS.culture;}
+function studioCategories(){
+  if(!G.q)return '';
+  return `<nav class="studio-categories" aria-label="${esc(t('cats'))}">${G.cfg.cats.filter(id=>CATS[id]).map(id=>`<span class="studio-category ${G.q.cat===id?'is-active':''}" ${G.q.cat===id?'aria-current="true"':''}><i aria-hidden="true">${studioCategoryIcon(id)}</i><span dir="auto">${esc(L(CATS[id]))}</span></span>`).join('')}</nav>`;
+}
+function studioRanking(){
+  return `<aside class="studio-ranking" dir="${LANG==='ar'?'rtl':'ltr'}"><h3>🏆 ${t('ranking')}</h3><ol>${ranking().slice(0,5).map((p,i)=>`<li><b class="studio-rank">${i+1}</b><span class="studio-name">${esc(p.name)}</span><span class="studio-score">${fmt(p.score)}</span></li>`).join('')}</ol></aside>`;
+}
+function studioHostPresentation(html){
+  const q=G.q;
+  if(!q||!['watch','ask','reveal','judge'].includes(G.phase))return html;
+  html=html.replace('class="hostq','dir="'+(LANG==='ar'?'rtl':'ltr')+'" class="hostq');
+  const template=document.createElement('template');
+  template.innerHTML=html;
+  const meta=template.content.querySelector('.hq-top:has(.studio-room)');
+  let session='';
+  if(meta){
+    session='<div class="studio-session">'+meta.outerHTML+'</div>';
+    meta.remove();
+    html=template.innerHTML;
+  }
+  return session+'<main class="studio-stage '+(session?'with-session':'')+'">'+html+studioRanking()+'</main>';
+}
 function topbar(extra){
-  return `<header class="top"><div class="brand">${MASCOT.replace('class="mascot"','')}<span>${t('app')}</span></div><div class="top-r">${extra||''}<button class="icon-btn" data-act="lang">${t('lang')}</button></div></header>`;
+  return `<header class="top"><div class="brand">${studioLogo()}</div><div class="top-r">${extra||''}<button class="icon-btn" data-act="lang">${t('lang')}</button></div></header>`;
 }
 function hostBar(){
   return topbar(`<button class="icon-btn" data-act="mute">${t('sound')} ${muted?'✕':'♪'}</button>${S.mode==='demo'?`<button class="icon-btn" data-act="phone">${t('phone')}</button>`:''}<button class="icon-btn" data-act="quit">${G&&G.quitArm?t('quitSure'):t('quit')}</button>`);
@@ -3943,7 +4159,7 @@ function renderHost(){
   else if(ph==='reveal')html=revealHTML();
   else if(ph==='board')html=boardHTML();
   else if(ph==='end')html=endHTML();
-  app.innerHTML=hostBar()+html;mountLocalMedia(app);
+  app.innerHTML=(G.q&&['watch','ask','reveal','judge'].includes(ph)?'<div class="studio-host-header">'+hostBar()+studioCategories()+'</div>':hostBar())+studioHostPresentation(html);mountLocalMedia(app);
   if(ph==='lobby')updateLobby();
   if(ph==='ask')updateCounts();
   if(ph==='board')animateBoard();
@@ -3982,8 +4198,12 @@ function introHTML(){
   return `<div class="splash" style="--c:var(${c.c})"><div class="sp-n">${t('q')} ${G.qi+1} / ${G.total}</div><h2>${L(c)}</h2></div>`;
 }
 function headHTML(){
-  const c=CATS[G.q.cat];
-  return `<div class="hq-top"><span class="pill">${t('q')} ${G.qi+1}/${G.total}</span><span class="pill cat" style="--c:var(${c.c})">${L(c)}</span><div class="timer-num" id="tnum">${Math.ceil((G.tEnd-G.tStart)/1000)||''}</div></div>`;
+  const round=G.qi+1;
+  return `<div class="hq-top">
+    <span class="studio-room"><b dir="ltr">${G.code}</b><span>${t('code')}</span></span>
+    <div class="studio-progress"><strong dir="auto">${t('q')} <bdi>${round} / ${G.total}</bdi></strong><span class="studio-dots" aria-hidden="true">${Array.from({length:G.total},(_,i)=>`<i class="${i<round?'done':''}"></i>`).join('')}</span></div>
+    <div class="timer-num" id="tnum">${Math.ceil((G.tEnd-G.tStart)/1000)||''}</div>
+  </div>`;
 }
 function optsHTML(q,mode){
   return `<div class="opts">${q.opts.map((o,i)=>`<div class="opt ${mode==='rev'?(i===q.ok?'win':'dim'):''}" style="--c:var(${OPT_COLORS[i]})${!mode&&G.mode==='demo'?';cursor:pointer':''}" ${!mode&&G.mode==='demo'?`data-act="ans" data-a="${i}" role="button" tabindex="0"`:''}><b>${'ABCD'[i]}</b><span>${esc(L(o))}</span>${mode==='rev'?`<span class="cnt">${G.dist?G.dist[i]:0}</span><i class="bar" data-v="${G.dist?G.dist[i]:0}"></i>`:''}</div>`).join('')}</div>`;
@@ -4012,7 +4232,7 @@ function askHTML(){
       :`<div class="spot" style="--c:${G.perf.color}"><div class="av">${esc([...G.perf.name][0]||'?')}</div><p class="hint">${t('vote',{name:esc(G.perf.name)})}</p></div>`;
     else body=`<p class="hint">…</p>`;
   }
-  return `<div class="hostq" style="--c:var(${c.c})">${headHTML()}<div class="timer"><i id="tfill"></i></div><h2 class="prompt">${esc(L(q.p))}</h2>${performanceMedia(q)?`<p class="note">${t('bankMusicPlay')}</p>${localMediaHTML(q.media,true)}`:q.media&&q.type!=='melody'?localMediaHTML(q.media):''}${body}
+  return `<div class="hostq" style="--c:var(${c.c})">${headHTML()}<div class="timer"><i id="tfill"></i></div><h2 class="prompt"><span class="studio-question-icon" aria-hidden="true">${studioCategoryIcon(q.cat)}</span>${esc(L(q.p))}</h2>${performanceMedia(q)?`<p class="note">${t('bankMusicPlay')}</p>${localMediaHTML(q.media,true)}`:q.media&&q.type!=='melody'?localMediaHTML(q.media):''}${body}
    <div class="hq-foot"><div class="meter"><i id="mfill"></i></div><span id="mtxt"></span><button class="btn" data-act="next">${isPerfT(q.type)?t('toJudges'):t('showAns')}</button></div></div>`;
 }
 function judgeHTML(){
@@ -4046,7 +4266,7 @@ function revealHTML(){
   const fast=G.fast&&G.fast.length&&!isPerfT(q.type)?`<div class="fast"><b>${t('fastest')} :</b> ${G.fast.map((n,i)=>`<span>${['1.','2.','3.'][i]} ${esc(n)}</span>`).join(' ')}</div>`:'';
   return `<div class="hostq" style="--c:var(${c.c})"><div class="hq-top"><span class="pill">${t('q')} ${G.qi+1}/${G.total}</span><span class="pill cat">${L(c)}</span></div>
    <h2 class="prompt" style="font-size:clamp(1.3rem,3vw,2rem);min-height:0">${esc(L(q.p))}</h2>${body}${extra}${fast}
-   <div class="hq-foot"><button class="btn" data-act="next" style="margin-inline-start:auto">${t('ranking')} ▶</button></div></div>`;
+   <div class="hq-foot"><button class="btn" data-act="next" style="margin-inline-start:auto"><span aria-hidden="true">☷</span> ${t('ranking')}</button></div></div>`;
 }
 function animateReveal(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -4250,20 +4470,20 @@ function tokHTML(){
 function pvAsk(){
   const q=PV.q;if(!q)return '';
   const sent=PV.v==='sent';
-  const timer=`<div class="timer"><i id="ptf" style="width:100%"></i></div>`;
+  const timer=`<div class="studio-phone-room"><span>${t('code')} <bdi>${esc(PV.code)}</bdi></span><bdi>${(q.i||0)+1} / ${q.n}</bdi></div><div class="timer"><i id="ptf" style="width:100%"></i></div>`;
   let body='';
   if(sent){
     const head=`<div class="sentbar"><b>${PV.pending?'… '+t('sending'):'✓ '+t('accepted')}</b><span>${PV.pending?t('sendingHint'):t('pSentSub')}${PV.myTk&&!isPerfT(q.ty)?' · '+t('pBet',{n:PV.myTk}):''}</span></div>`;
     let b='';
-    if(q.o)b=`<h2 style="font-size:1.35rem">${esc(L(q.p))}</h2><div class="opts">${q.o.map((o,i)=>{const mine=String(PV.myA)===String(i);return `<div class="opt ${mine?'chosen':'dim'}" style="--c:var(${OPT_COLORS[i]})"><b>${'ABCD'[i]}</b><span>${esc(L(o))}</span>${mine?`<span class="cnt">✓ ${t('pYours')}</span>`:''}</div>`;}).join('')}</div>`;
-    else if(q.ty==='text')b=`<h2 style="font-size:1.35rem">${esc(L(q.p))}</h2><div class="mine-bubble"><small>${t('pYours')}</small>${esc(PV.myA)}</div>`;
+    if(q.o)b=`<h2 class="studio-player-prompt" style="font-size:1.35rem"><span class="studio-question-icon" aria-hidden="true">${studioCategoryIcon(q.cat)}</span>${esc(L(q.p))}</h2><div class="opts">${q.o.map((o,i)=>{const mine=String(PV.myA)===String(i);return `<div class="opt ${mine?'chosen':'dim'}" style="--c:var(${OPT_COLORS[i]})"><b>${'ABCD'[i]}</b><span>${esc(L(o))}</span>${mine?`<span class="cnt">✓ ${t('pYours')}</span>`:''}</div>`;}).join('')}</div>`;
+    else if(q.ty==='text')b=`<h2 class="studio-player-prompt" style="font-size:1.35rem"><span class="studio-question-icon" aria-hidden="true">${studioCategoryIcon(q.cat)}</span>${esc(L(q.p))}</h2><div class="mine-bubble"><small>${t('pYours')}</small>${esc(PV.myA)}</div>`;
     else if(q.ty==='mem')b=`<h2 style="font-size:1.35rem">${t('pMem')}</h2><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;direction:ltr">${PV.seq.map(v=>`<div class="pad flash" style="--c:var(${OPT_COLORS[v]});width:52px;aspect-ratio:1;border-radius:16px"></div>`).join('')}</div>`;
     return `${timer}${head}${b}`;
   }
   if(q.ty==='qcm'||q.ty==='melody'||q.ty==='video'){
-    body=`${q.ty==='melody'?`<p class="note" style="text-align:center">${t('listen')}</p>`:''}<h2 style="font-size:1.35rem">${esc(L(q.p))}</h2><div class="opts">${q.o.map((o,i)=>`<button class="opt" style="--c:var(${OPT_COLORS[i]})" data-act="ans" data-a="${i}"><b>${'ABCD'[i]}</b><span>${esc(L(o))}</span></button>`).join('')}</div>`;
+    body=`${q.ty==='melody'?`<p class="note" style="text-align:center">${t('listen')}</p>`:''}<h2 class="studio-player-prompt" style="font-size:1.35rem"><span class="studio-question-icon" aria-hidden="true">${studioCategoryIcon(q.cat)}</span>${esc(L(q.p))}</h2><div class="opts">${q.o.map((o,i)=>`<button class="opt" style="--c:var(${OPT_COLORS[i]})" data-act="ans" data-a="${i}"><b>${'ABCD'[i]}</b><span>${esc(L(o))}</span></button>`).join('')}</div>`;
   }else if(q.ty==='text'){
-    body=`<h2 style="font-size:1.35rem">${esc(L(q.p))}</h2><form class="answer-in" id="tf" autocomplete="off"><input id="tin" type="text" placeholder="${t('pType')}" maxlength="40" autocomplete="off"><button class="btn green" type="submit">${t('pSend')}</button></form>`;
+    body=`<h2 class="studio-player-prompt" style="font-size:1.35rem"><span class="studio-question-icon" aria-hidden="true">${studioCategoryIcon(q.cat)}</span>${esc(L(q.p))}</h2><form class="answer-in" id="tf" autocomplete="off"><input id="tin" type="text" placeholder="${t('pType')}" maxlength="40" autocomplete="off"><button class="btn green" type="submit">${t('pSend')}</button></form>`;
   }else if(q.ty==='mem'){
     body=`<h2 style="font-size:1.35rem">${t('pMem')}</h2><div class="dots">${Array.from({length:q.len},(_,i)=>`<i class="${i<PV.seq.length?'f':''}"></i>`).join('')}</div><div class="pads">${OPT_COLORS.map((c,i)=>`<button class="pad" style="--c:var(${c})" data-act="pad" data-i="${i}" aria-label="${i+1}"></button>`).join('')}</div>`;
   }else if(q.ty==='karaoke'){
@@ -4276,7 +4496,7 @@ function pvAsk(){
     else body=`<h2 style="font-size:1.35rem">${t('pRate',{name:esc(q.perf?q.perf.n:'')})}</h2><div class="stars">${[1,2,3,4,5].map(n=>`<button data-act="ans" data-a="${n}" aria-label="${n}">${STAR}</button>`).join('')}</div>`;
   }
   if(PV.expired||Date.now()>=PV.tEnd)return `${timer}<div class="center"><h2>${t('pLate')}</h2><p class="note">${t('pSentSub')}</p></div>`;
-  return `${timer}${PV.notice?`<p class="err" role="alert">${esc(PV.notice)}</p>`:''}${q.hasMedia?`<p class="note">${t('mediaLook')}</p>`:''}${isPerfT(q.ty)?'':tokHTML()}${body}`;
+  return `${timer}${PV.notice?`<p class="err" role="alert">${esc(PV.notice)}</p>`:''}${q.hasMedia?`<p class="note">${t('mediaLook')}</p>`:''}${body}${isPerfT(q.ty)?'':tokHTML()}`;
 }
 function pvTimerTick(){
   const f=PV.root&&PV.root.querySelector('#ptf');const qq=PV.v==='pick'?PV.m:PV.q;if(!f||!qq)return;
